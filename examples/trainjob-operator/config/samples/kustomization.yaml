@@ -1,0 +1,4 @@
+## Append samples of your project ##
+resources:
+- ml_v1_quicktrain.yaml
+# +kubebuilder:scaffold:manifestskustomizesamples

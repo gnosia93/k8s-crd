@@ -1,0 +1,27 @@
+# This rule is not used by the project trainjob-operator itself.
+# It is provided to allow the cluster admin to help manage permissions for users.
+#
+# Grants full permissions ('*') over ml.example.com.
+# This role is intended for users authorized to modify roles and bindings within the cluster,
+# enabling them to delegate specific permissions to other users or groups as needed.
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  labels:
+    app.kubernetes.io/name: trainjob-operator
+    app.kubernetes.io/managed-by: kustomize
+  name: quicktrain-admin-role
+rules:
+- apiGroups:
+  - ml.example.com
+  resources:
+  - quicktrains
+  verbs:
+  - '*'
+- apiGroups:
+  - ml.example.com
+  resources:
+  - quicktrains/status
+  verbs:
+  - get

@@ -8,6 +8,14 @@ CRD(CustomResourceDefinition)는 **새 리소스 종류를 API 서버에 등록�
 CRD (스키마 등록)  →  CR (원하는 상태 기록)  →  컨트롤러 (실제 상태를 맞춤, status 기록)
 ```
 
+## 목차
+
+| 문서 | 내용 |
+|---|---|
+| 이 README | CRD 정의, CR 생성, 컨트롤러를 직접 짜야 하는지 |
+| [`go-for-reconcile.md`](go-for-reconcile.md) | **Reconcile 을 짜기 위한 Go 매뉴얼**: Go 기초 → controller-runtime → 전체 예제(Backup → CronJob) + envtest 테스트 |
+| [`examples/trainjob-operator/`](examples/trainjob-operator/) | **Kubeflow TrainJob 을 만드는 아주 간단한 컨트롤러** (Kubebuilder 프로젝트, `make test` 로 바로 실행) |
+
 ## 1. CRD 정의
 
 [`manifests/crd.yaml`](manifests/crd.yaml)

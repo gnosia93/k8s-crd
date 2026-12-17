@@ -1,0 +1,9 @@
+apiVersion: ml.example.com/v1
+kind: QuickTrain
+metadata:
+  name: hello-torch          # TrainJob 이름으로도 쓰임: 소문자로 시작, 63자 이하
+spec:
+  image: pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime
+  command: ["python", "-c", "import torch; print('torch', torch.__version__)"]
+  numNodes: 1                 # 생략하면 1
+  runtime: torch-distributed  # 생략하면 torch-distributed (ClusterTrainingRuntime)

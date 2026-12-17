@@ -1,0 +1,92 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.22.0
+  name: quicktrains.ml.example.com
+spec:
+  group: ml.example.com
+  names:
+    kind: QuickTrain
+    listKind: QuickTrainList
+    plural: quicktrains
+    shortNames:
+    - qt
+    singular: quicktrain
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.trainJobName
+      name: TrainJob
+      type: string
+    - jsonPath: .status.phase
+      name: Phase
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: Age
+      type: date
+    name: v1
+    schema:
+      openAPIV3Schema:
+        description: QuickTrain 은 Kubeflow TrainJob 을 간단하게 만들어 주는 CR 입니다.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: QuickTrainSpec 은 "이 이미지로 이 명령을 N 노드에서 학습시켜 줘" 입니다.
+            properties:
+              command:
+                description: '실행할 명령 (예: ["python", "train.py"])'
+                items:
+                  type: string
+                type: array
+              image:
+                description: 학습 컨테이너 이미지
+                minLength: 1
+                type: string
+              numNodes:
+                default: 1
+                description: 노드(Pod) 수
+                format: int32
+                minimum: 1
+                type: integer
+              runtime:
+                default: torch-distributed
+                description: 사용할 ClusterTrainingRuntime 이름
+                type: string
+            required:
+            - image
+            type: object
+          status:
+            description: QuickTrainStatus 는 컨트롤러가 관찰한 상태입니다.
+            properties:
+              phase:
+                description: Created / Running / Succeeded / Failed
+                type: string
+              trainJobName:
+                description: 생성한 TrainJob 이름
+                type: string
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}
