@@ -1,0 +1,6 @@
+apiVersion: example.com/v1
+kind: Backup
+metadata:
+  name: daily-db
+spec:
+  schedule: "0 2 * * *"
